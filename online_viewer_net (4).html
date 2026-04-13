@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Active Directory Overview</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+@page { size: A4 portrait; margin: 0; }
+
+@media print {
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  body { background: white !important; padding: 0 !important; gap: 0 !important; }
+  .page { box-shadow: none !important; page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  .print-note { display: none !important; }
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Jost', sans-serif;
+  background: #D8D4CD;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: 28px 20px;
+}
+
+/* ── PRINT NOTE ── */
+.print-note {
+  width: 210mm;
+  background: #243758;
+  color: white;
+  padding: 12px 20px;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  border-radius: 2px;
+  text-align: center;
+  font-family: 'Jost', sans-serif;
+}
+
+/* ── PAGES ── */
+.page {
+  width: 210mm;
+  height: 297mm;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 6px 40px rgba(0,0,0,0.18);
+}
+
+/* ─────────────────────────────────────
+   PAGE 1  White bg
+───────────────────────────────────── */
+.page-1 { background: #FAFAF8; }
+
+.p1-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9mm 12mm 0;
+}
+
+.logo-mark {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.logo-word {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 11pt;
+  font-weight: 700;
+  color: #243758;
+  letter-spacing: 0.06em;
+}
+
+.page-num {
+  font-size: 8.5pt;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #A09890;
+}
+
+/* Big illustration */
+.p1-illustration {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6mm 12mm 4mm;
+}
+
+.p1-illustration svg { width: 100%; height: auto; }
+
+/* Bottom info band */
+.p1-bottom {
+  padding: 7mm 12mm 10mm;
+  border-top: 1pt solid #E0DDD6;
+}
+
+.p1-headline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42pt;
+  font-weight: 700;
+  line-height: 1.0;
+  color: #1A1916;
+  letter-spacing: -0.02em;
+  margin-bottom: 3mm;
+}
+
+.p1-headline em {
+  font-style: italic;
+  color: #243758;
+}
+
+.p1-sub {
+  font-size: 13pt;
+  font-weight: 300;
+  color: #6B6359;
+  margin-bottom: 7mm;
+  line-height: 1.6;
+}
+
+.p1-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0;
+  border: 1pt solid #E0DDD6;
+}
+
+.p1-stat {
+  padding: 4mm 5mm;
+  border-right: 1pt solid #E0DDD6;
+}
+
+.p1-stat:last-child { border-right: none; }
+
+.p1-stat-n {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28pt;
+  font-weight: 700;
+  color: #243758;
+  display: block;
+  line-height: 1;
+}
+
+.p1-stat-l {
+  font-size: 9.5pt;
+  font-weight: 500;
+  color: #A09890;
+  letter-spacing: 0.05em;
+  line-height: 1.5;
+  display: block;
+  margin-top: 1mm;
+}
+
+/* ─────────────────────────────────────
+   PAGE 2  Navy bg
+───────────────────────────────────── */
+.page-2 { background: #243758; color: #F5F4F0; }
+
+.p2-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9mm 12mm 0;
+}
+
+.p2-logo-word {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 11pt;
+  font-weight: 700;
+  color: rgba(245,244,240,0.45);
+  letter-spacing: 0.06em;
+}
+
+.p2-num { color: rgba(245,244,240,0.35); font-size: 8.5pt; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
+
+.p2-header { padding: 6mm 12mm 5mm; }
+
+.p2-eyebrow {
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(245,244,240,0.4);
+  margin-bottom: 2mm;
+}
+
+.p2-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36pt;
+  font-weight: 700;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  color: #F5F4F0;
+}
+
+.p2-title em { font-style: italic; color: rgba(245,244,240,0.55); }
+
+/* 4 level cards: 2x2 grid */
+.levels-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 1pt;
+  margin: 4mm 12mm 10mm;
+  background: rgba(245,244,240,0.12);
+}
+
+.lvl-card {
+  background: rgba(255,255,255,0.05);
+  padding: 6mm 7mm;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.lvl-card:hover { background: rgba(255,255,255,0.08); }
+
+.lvl-big-num {
+  position: absolute;
+  top: 3mm; right: 5mm;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 52pt;
+  font-weight: 700;
+  color: rgba(245,244,240,0.06);
+  line-height: 1;
+}
+
+.lvl-illustration { margin-bottom: 4mm; }
+.lvl-illustration svg { width: 52mm; height: 32mm; }
+
+.lvl-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22pt;
+  font-weight: 700;
+  color: #F5F4F0;
+  margin-bottom: 1.5mm;
+  line-height: 1;
+}
+
+.lvl-tag {
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(245,244,240,0.4);
+  margin-bottom: 2mm;
+}
+
+.lvl-desc {
+  font-size: 11.5pt;
+  font-weight: 300;
+  color: rgba(245,244,240,0.65);
+  line-height: 1.6;
+  flex: 1;
+}
+
+.lvl-unlock {
+  margin-top: 3mm;
+  font-size: 10.5pt;
+  font-weight: 600;
+  color: rgba(245,244,240,0.55);
+  padding-top: 2.5mm;
+  border-top: 1pt solid rgba(245,244,240,0.1);
+}
+
+/* ─────────────────────────────────────
+   PAGE 3  White bg
+───────────────────────────────────── */
+.page-3 { background: #FAFAF8; }
+
+.p3-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9mm 12mm 0;
+}
+
+.p3-header { padding: 5mm 12mm 4mm; }
+
+.p3-eyebrow {
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #A09890;
+  margin-bottom: 2mm;
+}
+
+.p3-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36pt;
+  font-weight: 700;
+  line-height: 1.0;
+  color: #1A1916;
+  letter-spacing: -0.02em;
+}
+
+.p3-title em { font-style: italic; color: #243758; }
+
+/* Path illustration */
+.p3-path-wrap {
+  flex: 1;
+  padding: 2mm 12mm 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.p3-path-wrap svg { width: 100%; height: auto; }
+
+/* CTA section */
+.p3-cta-section {
+  padding: 6mm 12mm 10mm;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1pt solid #E0DDD6;
+  gap: 8mm;
+}
+
+.p3-cta-text {
+  flex: 1;
+}
+
+.p3-cta-headline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20pt;
+  font-weight: 700;
+  color: #1A1916;
+  margin-bottom: 2mm;
+  line-height: 1.1;
+}
+
+.p3-cta-sub {
+  font-size: 11pt;
+  font-weight: 300;
+  color: #6B6359;
+  line-height: 1.6;
+}
+
+.p3-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #243758;
+  color: #F5F4F0;
+  text-decoration: none;
+  padding: 5mm 9mm;
+  font-family: 'Jost', sans-serif;
+  font-size: 10pt;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.p3-btn:hover { background: #1A2B42; }
+
+.p3-btn svg {
+  width: 14px; height: 14px;
+  stroke: #F5F4F0;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+</style>
+</head>
+<body>
+
+<div class="print-note">
+  To save as PDF: Press <strong>Ctrl+P</strong> (or Cmd+P on Mac) &rarr; choose <strong>Save as PDF</strong> &rarr; set margins to <strong>None</strong>. The button on page 3 stays clickable in the PDF.
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!--  PAGE 1: WHAT IS ACTIVE DIRECTORY       -->
+<!-- ═══════════════════════════════════════ -->
+<div class="page page-1">
+
+  <div class="p1-top">
+    <div class="logo-mark">
+      <!-- Logo SVG -->
+      <svg width="26" height="26" viewBox="0 0 34 34" fill="none">
+        <rect width="34" height="34" fill="#243758"/>
+        <circle cx="17" cy="9" r="2.5" fill="white"/>
+        <line x1="17" y1="11.5" x2="9"  y2="22.5" stroke="white" stroke-width="1.3" opacity="0.6"/>
+        <line x1="17" y1="11.5" x2="17" y2="22.5" stroke="white" stroke-width="1.3" opacity="0.6"/>
+        <line x1="17" y1="11.5" x2="25" y2="22.5" stroke="white" stroke-width="1.3" opacity="0.6"/>
+        <circle cx="9"  cy="25" r="2" fill="white" opacity="0.6"/>
+        <circle cx="17" cy="25" r="2" fill="white" opacity="0.6"/>
+        <circle cx="25" cy="25" r="2" fill="white" opacity="0.6"/>
+      </svg>
+      <span class="logo-word">Active Directory</span>
+    </div>
+    <span class="page-num">01 of 03</span>
+  </div>
+
+  <!-- MAIN ILLUSTRATION -->
+  <div class="p1-illustration">
+    <svg viewBox="0 0 700 370" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+      <!-- Background panel -->
+      <rect width="700" height="370" fill="#EDF1F7" rx="6"/>
+
+      <!-- FOREST label -->
+      <rect x="0" y="0" width="700" height="370" fill="#EDF1F7" rx="6"/>
+      <text x="24" y="26" font-family="Jost,sans-serif" font-size="9" font-weight="600" fill="#8BA4BE" letter-spacing="2.5">FOREST: company.local</text>
+
+      <!-- ── DOMAIN CONTROLLER (center top) ── -->
+      <!-- Server cabinet shadow -->
+      <rect x="284" y="54" width="136" height="98" rx="5" fill="#1A2B42" opacity="0.18"/>
+      <!-- Server cabinet body -->
+      <rect x="280" y="50" width="136" height="98" rx="5" fill="#243758"/>
+      <!-- Rack slots -->
+      <rect x="292" y="62" width="112" height="12" rx="2" fill="#1A2B42" opacity="0.6"/>
+      <rect x="292" y="78" width="112" height="12" rx="2" fill="#1A2B42" opacity="0.6"/>
+      <rect x="292" y="94" width="112" height="12" rx="2" fill="#1A2B42" opacity="0.6"/>
+      <rect x="292" y="110" width="112" height="12" rx="2" fill="#1A2B42" opacity="0.6"/>
+      <!-- Status LEDs -->
+      <circle cx="396" cy="68"  r="3.5" fill="#22C55E"/>
+      <circle cx="396" cy="84"  r="3.5" fill="#22C55E"/>
+      <circle cx="396" cy="100" r="3.5" fill="#F59E0B"/>
+      <circle cx="396" cy="116" r="3.5" fill="#22C55E"/>
+      <!-- Ventilation dots -->
+      <circle cx="300" cy="68"  r="1.8" fill="#2E5280"/>
+      <circle cx="306" cy="68"  r="1.8" fill="#2E5280"/>
+      <circle cx="312" cy="68"  r="1.8" fill="#2E5280"/>
+      <circle cx="300" cy="84"  r="1.8" fill="#2E5280"/>
+      <circle cx="306" cy="84"  r="1.8" fill="#2E5280"/>
+      <circle cx="312" cy="84"  r="1.8" fill="#2E5280"/>
+      <!-- Label on server -->
+      <text x="348" y="161" text-anchor="middle" font-family="Jost,sans-serif" font-size="8.5" font-weight="700" fill="#243758" letter-spacing="2">DOMAIN CONTROLLER</text>
+
+      <!-- ── CONNECTOR LINES (DC to OUs) ── -->
+      <!-- horizontal bus line -->
+      <line x1="140" y1="200" x2="560" y2="200" stroke="#243758" stroke-width="1.2" opacity="0.2"/>
+      <!-- vertical from DC -->
+      <line x1="348" y1="148" x2="348" y2="200" stroke="#243758" stroke-width="1.2" opacity="0.25"/>
+      <!-- drops to each OU -->
+      <line x1="140" y1="200" x2="140" y2="228" stroke="#243758" stroke-width="1.2" opacity="0.25"/>
+      <line x1="348" y1="200" x2="348" y2="228" stroke="#243758" stroke-width="1.2" opacity="0.25"/>
+      <line x1="560" y1="200" x2="560" y2="228" stroke="#243758" stroke-width="1.2" opacity="0.25"/>
+
+      <!-- ── OU BOX: IT Department ── -->
+      <rect x="62" y="228" width="158" height="44" rx="4" fill="#243758"/>
+      <rect x="62" y="228" width="6"   height="44" rx="2" fill="#4A9BD4"/>
+      <!-- Monitor icon inside -->
+      <rect x="76" y="237" width="18" height="14" rx="2" fill="rgba(255,255,255,0.15)"/>
+      <rect x="82" y="251" width="6"  height="3"  rx="1" fill="rgba(255,255,255,0.15)"/>
+      <text x="175" y="244" text-anchor="middle" font-family="Jost,sans-serif" font-size="9.5" font-weight="600" fill="white">IT Department</text>
+      <text x="175" y="261" text-anchor="middle" font-family="Jost,sans-serif" font-size="8"   font-weight="400" fill="rgba(255,255,255,0.5)">Computers · Admins</text>
+
+      <!-- Users under IT -->
+      <!-- person 1 -->
+      <circle cx="90"  cy="300" r="13" fill="#4A7FAA"/>
+      <rect   x="78"   y="315" width="24" height="22" rx="6" fill="#4A7FAA"/>
+      <!-- person 2 -->
+      <circle cx="128" cy="300" r="13" fill="#5B8DB8"/>
+      <rect   x="116"  y="315" width="24" height="22" rx="6" fill="#5B8DB8"/>
+      <!-- laptop -->
+      <rect x="150" y="308" width="30" height="20" rx="2" fill="#7BA7C2"/>
+      <rect x="147" y="328" width="36" height="4"  rx="1" fill="#6295AF"/>
+      <!-- GPO badge -->
+      <rect x="64" y="342" width="80" height="18" rx="3" fill="#243758" opacity="0.9"/>
+      <text x="104" y="355" text-anchor="middle" font-family="Jost,sans-serif" font-size="7" font-weight="600" fill="rgba(255,255,255,0.8)" letter-spacing="1">GPO APPLIED</text>
+
+      <!-- Lines from IT OU to users -->
+      <line x1="104" y1="272" x2="100"  y2="286" stroke="#243758" stroke-width="1" opacity="0.18"/>
+      <line x1="140" y1="272" x2="135"  y2="286" stroke="#243758" stroke-width="1" opacity="0.18"/>
+      <line x1="165" y1="272" x2="162"  y2="295" stroke="#243758" stroke-width="1" opacity="0.18"/>
+
+      <!-- ── OU BOX: Finance ── -->
+      <rect x="268" y="228" width="158" height="44" rx="4" fill="#243758"/>
+      <rect x="268" y="228" width="6"   height="44" rx="2" fill="#F59E0B"/>
+      <!-- Chart icon inside -->
+      <rect x="282" y="243" width="5"  height="10" rx="1" fill="rgba(255,255,255,0.3)"/>
+      <rect x="290" y="238" width="5"  height="15" rx="1" fill="rgba(255,255,255,0.3)"/>
+      <rect x="298" y="245" width="5"  height="8"  rx="1" fill="rgba(255,255,255,0.3)"/>
+      <text x="383" y="244" text-anchor="middle" font-family="Jost,sans-serif" font-size="9.5" font-weight="600" fill="white">Finance</text>
+      <text x="383" y="261" text-anchor="middle" font-family="Jost,sans-serif" font-size="8"   font-weight="400" fill="rgba(255,255,255,0.5)">Users · Reports · Policies</text>
+
+      <!-- Users under Finance -->
+      <circle cx="300" cy="300" r="13" fill="#4A7FAA"/>
+      <rect   x="288"  y="315" width="24" height="22" rx="6" fill="#4A7FAA"/>
+      <circle cx="348" cy="300" r="13" fill="#5B8DB8"/>
+      <rect   x="336"  y="315" width="24" height="22" rx="6" fill="#5B8DB8"/>
+      <circle cx="396" cy="300" r="13" fill="#6A95C0"/>
+      <rect   x="384"  y="315" width="24" height="22" rx="6" fill="#6A95C0"/>
+      <!-- Password policy badge -->
+      <rect x="270" y="342" width="106" height="18" rx="3" fill="#243758" opacity="0.9"/>
+      <text x="323" y="355" text-anchor="middle" font-family="Jost,sans-serif" font-size="7" font-weight="600" fill="rgba(255,255,255,0.8)" letter-spacing="1">FINE-GRAINED PWD</text>
+
+      <!-- Lines Finance OU to users -->
+      <line x1="316" y1="272" x2="306"  y2="286" stroke="#243758" stroke-width="1" opacity="0.18"/>
+      <line x1="348" y1="272" x2="348"  y2="286" stroke="#243758" stroke-width="1" opacity="0.18"/>
+      <line x1="380" y1="272" x2="390"  y2="286" stroke="#243758" stroke-width="1" opacity="0.18"/>
+
+      <!-- ── OU BOX: Security ── -->
+      <rect x="480" y="228" width="158" height="44" rx="4" fill="#243758"/>
+      <rect x="480" y="228" width="6"   height="44" rx="2" fill="#10B981"/>
+      <!-- Shield icon inside -->
+      <path d="M494 237 L494 249 C494 254 498 258 502 259 C506 258 510 254 510 249 L510 237 Z" fill="rgba(255,255,255,0.2)"/>
+      <text x="595" y="244" text-anchor="middle" font-family="Jost,sans-serif" font-size="9.5" font-weight="600" fill="white">Security</text>
+      <text x="595" y="261" text-anchor="middle" font-family="Jost,sans-serif" font-size="8"   font-weight="400" fill="rgba(255,255,255,0.5)">Admins · PAWs · Policies</text>
+
+      <!-- Users under Security -->
+      <circle cx="510" cy="300" r="13" fill="#4A7FAA"/>
+      <rect   x="498"  y="315" width="24" height="22" rx="6" fill="#4A7FAA"/>
+      <circle cx="558" cy="300" r="13" fill="#5B8DB8"/>
+      <rect   x="546"  y="315" width="24" height="22" rx="6" fill="#5B8DB8"/>
+      <!-- PAW badge -->
+      <rect x="484" y="342" width="90" height="18" rx="3" fill="#10B981" opacity="0.85"/>
+      <text x="529" y="355" text-anchor="middle" font-family="Jost,sans-serif" font-size="7" font-weight="600" fill="white" letter-spacing="1">PAW PROTECTED</text>
+
+      <!-- Lines Security OU to users -->
+      <line x1="528" y1="272" x2="517"  y2="286" stroke="#243758" stroke-width="1" opacity="0.18"/>
+      <line x1="558" y1="272" x2="558"  y2="286" stroke="#243758" stroke-width="1" opacity="0.18"/>
+
+      <!-- OU labels above each box -->
+      <text x="141" y="220" text-anchor="middle" font-family="Jost,sans-serif" font-size="7.5" font-weight="600" fill="#243758" opacity="0.55" letter-spacing="1.5">OU</text>
+      <text x="348" y="220" text-anchor="middle" font-family="Jost,sans-serif" font-size="7.5" font-weight="600" fill="#243758" opacity="0.55" letter-spacing="1.5">OU</text>
+      <text x="560" y="220" text-anchor="middle" font-family="Jost,sans-serif" font-size="7.5" font-weight="600" fill="#243758" opacity="0.55" letter-spacing="1.5">OU</text>
+
+    </svg>
+  </div>
+
+  <!-- BOTTOM TEXT -->
+  <div class="p1-bottom">
+    <h1 class="p1-headline"><em>Active Directory</em><br>runs your organisation.</h1>
+    <p class="p1-sub">One system controls every user, computer, and policy in a Windows network from a single point.</p>
+    <div class="p1-stats">
+      <div class="p1-stat">
+        <span class="p1-stat-n">90%</span>
+        <span class="p1-stat-l">of Fortune 500 companies run Active Directory</span>
+      </div>
+      <div class="p1-stat">
+        <span class="p1-stat-n">1</span>
+        <span class="p1-stat-l">central login unlocks every resource in the organisation</span>
+      </div>
+      <div class="p1-stat">
+        <span class="p1-stat-n">4</span>
+        <span class="p1-stat-l">skill levels from basic admin to security expert</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!--  PAGE 2: FOUR LEVELS OF MASTERY        -->
+<!-- ═══════════════════════════════════════ -->
+<div class="page page-2">
+
+  <div class="p2-top">
+    <span class="p2-logo-word">Active Directory</span>
+    <span class="p2-num">02 of 03</span>
+  </div>
+
+  <div class="p2-header">
+    <p class="p2-eyebrow">Skill Progression</p>
+    <h2 class="p2-title">Four levels.<br><em>Unlimited control.</em></h2>
+  </div>
+
+  <div class="levels-grid">
+
+    <!-- Level 01: Basic -->
+    <div class="lvl-card">
+      <span class="lvl-big-num">01</span>
+      <!-- Illustration: users + computers -->
+      <div class="lvl-illustration">
+        <svg viewBox="0 0 208 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="208" height="128" fill="rgba(255,255,255,0.04)" rx="4"/>
+          <!-- Person 1 -->
+          <circle cx="40" cy="42" r="16" fill="rgba(255,255,255,0.15)"/>
+          <rect x="26" y="60" width="28" height="28" rx="8" fill="rgba(255,255,255,0.1)"/>
+          <!-- Person 2 -->
+          <circle cx="90" cy="42" r="16" fill="rgba(255,255,255,0.12)"/>
+          <rect x="76" y="60" width="28" height="28" rx="8" fill="rgba(255,255,255,0.08)"/>
+          <!-- Laptop -->
+          <rect x="130" y="48" width="52" height="34" rx="3" fill="rgba(255,255,255,0.12)"/>
+          <rect x="124" y="82" width="64" height="6"  rx="2" fill="rgba(255,255,255,0.08)"/>
+          <!-- Screen content lines -->
+          <rect x="136" y="54" width="30" height="3" rx="1" fill="rgba(255,255,255,0.2)"/>
+          <rect x="136" y="60" width="20" height="3" rx="1" fill="rgba(255,255,255,0.12)"/>
+          <rect x="136" y="66" width="25" height="3" rx="1" fill="rgba(255,255,255,0.12)"/>
+          <!-- "Created" checkmark -->
+          <circle cx="40" cy="100" r="10" fill="rgba(34,197,94,0.2)" stroke="rgba(34,197,94,0.5)" stroke-width="1"/>
+          <path d="M35 100 L39 104 L46 97" stroke="#22C55E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <text x="56" y="103" font-family="Jost,sans-serif" font-size="8" fill="rgba(255,255,255,0.4)" font-weight="500">Account created</text>
+        </svg>
+      </div>
+      <span class="lvl-tag">Level 01</span>
+      <h3 class="lvl-name">Basic</h3>
+      <p class="lvl-desc">Create users, manage groups, apply policies, and join computers to the domain. The foundation every IT role must have.</p>
+      <div class="lvl-unlock">Unlock: daily user management at scale</div>
+    </div>
+
+    <!-- Level 02: Intermediate -->
+    <div class="lvl-card">
+      <span class="lvl-big-num">02</span>
+      <!-- Illustration: terminal / automation -->
+      <div class="lvl-illustration">
+        <svg viewBox="0 0 208 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="208" height="128" fill="rgba(255,255,255,0.04)" rx="4"/>
+          <!-- Terminal window -->
+          <rect x="20" y="20" width="168" height="90" rx="5" fill="rgba(0,0,0,0.35)"/>
+          <!-- Top bar -->
+          <rect x="20" y="20" width="168" height="20" rx="5" fill="rgba(0,0,0,0.4)"/>
+          <circle cx="34" cy="30" r="4" fill="rgba(239,68,68,0.7)"/>
+          <circle cx="46" cy="30" r="4" fill="rgba(245,158,11,0.7)"/>
+          <circle cx="58" cy="30" r="4" fill="rgba(34,197,94,0.7)"/>
+          <!-- Code lines -->
+          <text x="30" y="56" font-family="monospace" font-size="8.5" fill="rgba(74,159,212,0.9)">Get-ADUser</text>
+          <text x="100" y="56" font-family="monospace" font-size="8.5" fill="rgba(255,255,255,0.5)">-Filter</text>
+          <text x="141" y="56" font-family="monospace" font-size="8.5" fill="rgba(52,211,153,0.85)">"dept=IT"</text>
+          <text x="30" y="70" font-family="monospace" font-size="8.5" fill="rgba(129,140,248,0.8)">ForEach-Object</text>
+          <text x="130" y="70" font-family="monospace" font-size="8.5" fill="rgba(255,255,255,0.35)">{ ... }</text>
+          <text x="30" y="84" font-family="monospace" font-size="8.5" fill="rgba(34,197,94,0.8)">✓ 247 accounts updated</text>
+          <!-- Blinking cursor -->
+          <rect x="30" y="90" width="7" height="9" rx="1" fill="rgba(255,255,255,0.5)"/>
+        </svg>
+      </div>
+      <span class="lvl-tag">Level 02</span>
+      <h3 class="lvl-name">Intermediate</h3>
+      <p class="lvl-desc">Automate with PowerShell, query with LDAP, delegate permissions precisely, and design policies that govern thousands of machines.</p>
+      <div class="lvl-unlock">Unlock: hours of work done in seconds</div>
+    </div>
+
+    <!-- Level 03: Advanced -->
+    <div class="lvl-card">
+      <span class="lvl-big-num">03</span>
+      <!-- Illustration: network topology / replication -->
+      <div class="lvl-illustration">
+        <svg viewBox="0 0 208 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="208" height="128" fill="rgba(255,255,255,0.04)" rx="4"/>
+          <!-- Site 1 (London) -->
+          <rect x="18" y="30" width="62" height="44" rx="4" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+          <text x="49" y="47" text-anchor="middle" font-family="Jost,sans-serif" font-size="7.5" fill="rgba(255,255,255,0.45)" font-weight="600" letter-spacing="1">LONDON</text>
+          <!-- DC icon in site 1 -->
+          <rect x="28" y="52" width="42" height="14" rx="2" fill="rgba(255,255,255,0.12)"/>
+          <circle cx="65" cy="59" r="2.5" fill="rgba(34,197,94,0.8)"/>
+
+          <!-- Site 2 (HQ center) -->
+          <rect x="73" y="16" width="62" height="60" rx="4" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+          <text x="104" y="33" text-anchor="middle" font-family="Jost,sans-serif" font-size="7.5" fill="rgba(255,255,255,0.55)" font-weight="700" letter-spacing="1">HQ DC</text>
+          <rect x="83" y="38" width="42" height="10" rx="2" fill="rgba(255,255,255,0.15)"/>
+          <rect x="83" y="52" width="42" height="10" rx="2" fill="rgba(255,255,255,0.1)"/>
+          <rect x="83" y="62" width="42" height="8"  rx="2" fill="rgba(255,255,255,0.08)"/>
+          <circle cx="120" cy="43" r="2.5" fill="rgba(34,197,94,0.9)"/>
+
+          <!-- Site 3 (Singapore) -->
+          <rect x="128" y="30" width="62" height="44" rx="4" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+          <text x="159" y="47" text-anchor="middle" font-family="Jost,sans-serif" font-size="7.5" fill="rgba(255,255,255,0.45)" font-weight="600" letter-spacing="1">SINGAPORE</text>
+          <rect x="138" y="52" width="42" height="14" rx="2" fill="rgba(255,255,255,0.12)"/>
+          <circle cx="175" cy="59" r="2.5" fill="rgba(34,197,94,0.8)"/>
+
+          <!-- Replication arrows -->
+          <path d="M80 52 L73 52" stroke="rgba(74,159,212,0.6)" stroke-width="1.5" fill="none"/>
+          <path d="M69 48 L80 52 L69 56" fill="rgba(74,159,212,0.4)"/>
+          <path d="M135 52 L128 52" stroke="rgba(74,159,212,0.6)" stroke-width="1.5" fill="none"/>
+          <path d="M138 48 L127 52 L138 56" fill="rgba(74,159,212,0.4)"/>
+
+          <!-- Trust arrow (bottom) -->
+          <path d="M30 90 Q104 110 178 90" stroke="rgba(245,158,11,0.4)" stroke-width="1" stroke-dasharray="3 2" fill="none"/>
+          <text x="104" y="115" text-anchor="middle" font-family="Jost,sans-serif" font-size="7" fill="rgba(245,158,11,0.6)" letter-spacing="1">TRUST RELATIONSHIP</text>
+        </svg>
+      </div>
+      <span class="lvl-tag">Level 03</span>
+      <h3 class="lvl-name">Advanced</h3>
+      <p class="lvl-desc">Design replication topologies, configure trust relationships between domains, understand Kerberos in depth, and connect on-prem AD to the cloud.</p>
+      <div class="lvl-unlock">Unlock: full architectural ownership</div>
+    </div>
+
+    <!-- Level 04: Expert -->
+    <div class="lvl-card">
+      <span class="lvl-big-num">04</span>
+      <!-- Illustration: BloodHound attack path / security -->
+      <div class="lvl-illustration">
+        <svg viewBox="0 0 208 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="208" height="128" fill="rgba(255,255,255,0.04)" rx="4"/>
+
+          <!-- Attack path graph nodes -->
+          <!-- Start node (attacker) -->
+          <circle cx="24" cy="64" r="14" fill="rgba(239,68,68,0.2)" stroke="rgba(239,68,68,0.5)" stroke-width="1.5"/>
+          <text x="24" y="68" text-anchor="middle" font-family="Jost,sans-serif" font-size="8" fill="rgba(239,68,68,0.9)" font-weight="700">USER</text>
+
+          <!-- Path arrow 1 -->
+          <path d="M38 64 L62 50" stroke="rgba(239,68,68,0.4)" stroke-width="1.2" stroke-dasharray="3 2" fill="none"/>
+          <polygon points="62,50 56,52 58,58" fill="rgba(239,68,68,0.4)"/>
+
+          <!-- Mid node -->
+          <circle cx="76" cy="42" r="12" fill="rgba(245,158,11,0.2)" stroke="rgba(245,158,11,0.5)" stroke-width="1.5"/>
+          <text x="76" y="46" text-anchor="middle" font-family="Jost,sans-serif" font-size="7.5" fill="rgba(245,158,11,0.9)" font-weight="700">SPN</text>
+
+          <!-- Path arrow 2 -->
+          <path d="M88 42 L118 40" stroke="rgba(245,158,11,0.4)" stroke-width="1.2" stroke-dasharray="3 2" fill="none"/>
+          <polygon points="118,40 112,37 112,43" fill="rgba(245,158,11,0.4)"/>
+
+          <!-- Service account node -->
+          <circle cx="132" cy="40" r="12" fill="rgba(245,158,11,0.15)" stroke="rgba(245,158,11,0.4)" stroke-width="1"/>
+          <text x="132" y="44" text-anchor="middle" font-family="Jost,sans-serif" font-size="7" fill="rgba(245,158,11,0.8)" font-weight="700">SVC</text>
+
+          <!-- Path arrow 3 -->
+          <path d="M140 48 L158 70" stroke="rgba(239,68,68,0.4)" stroke-width="1.2" stroke-dasharray="3 2" fill="none"/>
+          <polygon points="158,70 153,65 160,65" fill="rgba(239,68,68,0.4)"/>
+
+          <!-- Domain Admin (target) node -->
+          <circle cx="168" cy="80" r="16" fill="rgba(239,68,68,0.1)" stroke="rgba(239,68,68,0.6)" stroke-width="1.5"/>
+          <text x="168" y="78" text-anchor="middle" font-family="Jost,sans-serif" font-size="7.5" fill="rgba(239,68,68,0.9)" font-weight="700">DA</text>
+          <text x="168" y="88" text-anchor="middle" font-family="Jost,sans-serif" font-size="6.5" fill="rgba(239,68,68,0.6)">Admin</text>
+
+          <!-- BloodHound label -->
+          <text x="24" y="100" font-family="Jost,sans-serif" font-size="7.5" fill="rgba(255,255,255,0.3)" font-weight="600" letter-spacing="1">BLOODHOUND ATTACK PATH</text>
+
+          <!-- Defender shield -->
+          <path d="M30 108 L30 118 C30 122 34 125 38 126 C42 125 46 122 46 118 L46 108 Z" fill="rgba(34,197,94,0.2)" stroke="rgba(34,197,94,0.5)" stroke-width="1"/>
+          <path d="M35 117 L37 119 L42 114" stroke="rgba(34,197,94,0.9)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <text x="52" y="120" font-family="Jost,sans-serif" font-size="7.5" fill="rgba(34,197,94,0.7)" font-weight="600">Path blocked by defender</text>
+        </svg>
+      </div>
+      <span class="lvl-tag">Level 04</span>
+      <h3 class="lvl-name">Expert</h3>
+      <p class="lvl-desc">Map attack paths with BloodHound, defend against Golden Tickets and DCSync, and harden environments that attackers genuinely struggle against.</p>
+      <div class="lvl-unlock">Unlock: security others cannot achieve</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!--  PAGE 3: LEARNING PATH + CTA           -->
+<!-- ═══════════════════════════════════════ -->
+<div class="page page-3">
+
+  <div class="p3-top">
+    <div class="logo-mark">
+      <svg width="26" height="26" viewBox="0 0 34 34" fill="none">
+        <rect width="34" height="34" fill="#243758"/>
+        <circle cx="17" cy="9" r="2.5" fill="white"/>
+        <line x1="17" y1="11.5" x2="9"  y2="22.5" stroke="white" stroke-width="1.3" opacity="0.6"/>
+        <line x1="17" y1="11.5" x2="17" y2="22.5" stroke="white" stroke-width="1.3" opacity="0.6"/>
+        <line x1="17" y1="11.5" x2="25" y2="22.5" stroke="white" stroke-width="1.3" opacity="0.6"/>
+        <circle cx="9"  cy="25" r="2" fill="white" opacity="0.6"/>
+        <circle cx="17" cy="25" r="2" fill="white" opacity="0.6"/>
+        <circle cx="25" cy="25" r="2" fill="white" opacity="0.6"/>
+      </svg>
+      <span class="logo-word">Active Directory</span>
+    </div>
+    <span class="page-num">03 of 03</span>
+  </div>
+
+  <div class="p3-header">
+    <p class="p3-eyebrow">Structured Learning</p>
+    <h2 class="p3-title">Your path<br><em>from zero to expert.</em></h2>
+  </div>
+
+  <!-- PATH ILLUSTRATION (takes most of the page) -->
+  <div class="p3-path-wrap">
+    <svg viewBox="0 0 660 390" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+      <!-- Background -->
+      <rect width="660" height="390" fill="#EDF1F7" rx="6"/>
+
+      <!-- Single continuous path through all 6 nodes -->
+      <path d="
+        M 56 330
+        C 100 295, 150 265, 200 254
+        C 255 242, 300 190, 345 154
+        C 390 118, 430 108, 468 118
+        C 510 130, 545 158, 572 172
+        C 595 185, 612 225, 620 270
+      "
+        stroke="#C5CED8" stroke-width="3" stroke-dasharray="6 4" fill="none"/>
+
+      <!-- ── STAGE 01 ── -->
+      <circle cx="56" cy="330" r="26" fill="#243758"/>
+      <circle cx="56" cy="330" r="20" fill="#243758"/>
+      <text x="56" y="325" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="13" font-weight="700" fill="rgba(255,255,255,0.5)">01</text>
+      <text x="56" y="338" text-anchor="middle" font-family="Jost,sans-serif" font-size="7" font-weight="700" fill="white">BASIC</text>
+      <!-- Label below -->
+      <text x="56" y="368" text-anchor="middle" font-family="Jost,sans-serif" font-size="12" font-weight="600" fill="#243758">Lab Setup</text>
+      <text x="56" y="382" text-anchor="middle" font-family="Jost,sans-serif" font-size="11" font-weight="300" fill="#8A857C">Build your first domain</text>
+
+      <!-- ── STAGE 02 ── -->
+      <circle cx="200" cy="254" r="26" fill="#243758"/>
+      <circle cx="200" cy="254" r="20" fill="#2E4A72"/>
+      <text x="200" y="249" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="13" font-weight="700" fill="rgba(255,255,255,0.5)">02</text>
+      <text x="200" y="262" text-anchor="middle" font-family="Jost,sans-serif" font-size="7" font-weight="700" fill="white">GUI TOOLS</text>
+      <!-- Label -->
+      <text x="200" y="292" text-anchor="middle" font-family="Jost,sans-serif" font-size="12" font-weight="600" fill="#243758">Explore ADUC</text>
+      <text x="200" y="306" text-anchor="middle" font-family="Jost,sans-serif" font-size="11" font-weight="300" fill="#8A857C">Users, OUs, and GPOs</text>
+
+      <!-- ── STAGE 03 ── -->
+      <circle cx="345" cy="154" r="26" fill="#243758"/>
+      <circle cx="345" cy="154" r="20" fill="#3A5A84"/>
+      <text x="345" y="149" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="13" font-weight="700" fill="rgba(255,255,255,0.5)">03</text>
+      <text x="345" y="162" text-anchor="middle" font-family="Jost,sans-serif" font-size="6.5" font-weight="700" fill="white">POWERSHELL</text>
+      <!-- Label -->
+      <text x="345" y="192" text-anchor="middle" font-family="Jost,sans-serif" font-size="12" font-weight="600" fill="#243758">Automate Everything</text>
+      <text x="345" y="206" text-anchor="middle" font-family="Jost,sans-serif" font-size="11" font-weight="300" fill="#8A857C">AD module and LDAP queries</text>
+
+      <!-- ── STAGE 04 ── -->
+      <circle cx="468" cy="118" r="26" fill="#243758"/>
+      <circle cx="468" cy="118" r="20" fill="#4A6A94"/>
+      <text x="468" y="113" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="13" font-weight="700" fill="rgba(255,255,255,0.5)">04</text>
+      <text x="468" y="126" text-anchor="middle" font-family="Jost,sans-serif" font-size="6.5" font-weight="700" fill="white">KERBEROS</text>
+      <!-- Label up -->
+      <text x="468" y="80" text-anchor="middle" font-family="Jost,sans-serif" font-size="12" font-weight="600" fill="#243758">Authentication Deep Dive</text>
+      <text x="468" y="91" text-anchor="middle" font-family="Jost,sans-serif" font-size="11" font-weight="300" fill="#8A857C">Tickets, SPNs, and delegation</text>
+
+      <!-- ── STAGE 05 ── -->
+      <circle cx="572" cy="172" r="26" fill="#243758"/>
+      <circle cx="572" cy="172" r="20" fill="#5A7AA4"/>
+      <text x="572" y="167" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="13" font-weight="700" fill="rgba(255,255,255,0.5)">05</text>
+      <text x="572" y="180" text-anchor="middle" font-family="Jost,sans-serif" font-size="6.5" font-weight="700" fill="white">SECURITY</text>
+      <!-- Label -->
+      <text x="572" y="212" text-anchor="middle" font-family="Jost,sans-serif" font-size="12" font-weight="600" fill="#243758">Study Attack Surface</text>
+      <text x="572" y="226" text-anchor="middle" font-family="Jost,sans-serif" font-size="11" font-weight="300" fill="#8A857C">BloodHound and DCSync</text>
+
+      <!-- ── STAGE 06 (star/goal) ── -->
+      <circle cx="620" cy="270" r="30" fill="#243758" opacity="0.12"/>
+      <circle cx="620" cy="270" r="26" fill="#243758"/>
+      <circle cx="620" cy="270" r="20" fill="#243758"/>
+      <!-- Star/goal mark -->
+      <text x="620" y="265" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="13" font-weight="700" fill="rgba(255,255,255,0.5)">06</text>
+      <text x="620" y="278" text-anchor="middle" font-family="Jost,sans-serif" font-size="6.5" font-weight="700" fill="white">EXPERT</text>
+      <!-- Label -->
+      <text x="580" y="315" text-anchor="middle" font-family="Jost,sans-serif" font-size="12" font-weight="600" fill="#243758">Design Secure Environments</text>
+      <text x="580" y="329" text-anchor="middle" font-family="Jost,sans-serif" font-size="11" font-weight="300" fill="#8A857C">PAWs, tiering, hardening</text>
+
+
+
+    </svg>
+  </div>
+
+  <!-- CTA SECTION -->
+  <div class="p3-cta-section">
+    <div class="p3-cta-text">
+      <h3 class="p3-cta-headline">Read the complete guide.</h3>
+      <p class="p3-cta-sub">Every level covered in full depth with PowerShell examples, security breakdowns, and a learning path built for real IT environments.</p>
+    </div>
+    <a class="p3-btn" href="YOUR_GITHUB_LINK_HERE" target="_blank">
+      Open Full Guide
+      <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  </div>
+
+</div>
+
+</body>
+</html>

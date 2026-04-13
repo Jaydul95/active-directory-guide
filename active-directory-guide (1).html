@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Active Directory: From Zero to Expert</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #F6F4F0;
+  --surface:  #EDEAE5;
+  --border:   #CECABF;
+  --text:     #1A1916;
+  --muted:    #82786E;
+  --accent:   #243758;
+  --accent-lt:#E5EAF2;
+  --white:    #FFFFFE;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Jost', sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* ── TYPOGRAPHY ── */
+h1,h2,h3,h4 { font-family: 'Cormorant Garamond', serif; line-height: 1.1; }
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 3rem;
+  height: 64px;
+  background: rgba(246,244,240,0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.nav-wordmark {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.25rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.18s;
+}
+
+.nav-links a:hover { color: var(--text); }
+
+/* ── HERO ── */
+.hero {
+  padding: 140px 3rem 100px;
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 4rem;
+  align-items: end;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.hero-eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1.75rem;
+}
+
+.hero h1 {
+  font-size: clamp(3.5rem, 7vw, 7.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-sub {
+  margin-top: 2rem;
+  font-size: 1.05rem;
+  color: var(--muted);
+  max-width: 520px;
+  line-height: 1.75;
+}
+
+.hero-right {
+  border-left: 1px solid var(--border);
+  padding-left: 3rem;
+  align-self: center;
+}
+
+.hero-stat {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-stat:last-child { border-bottom: none; }
+
+.hero-stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  display: block;
+  line-height: 1;
+}
+
+.hero-stat-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 0.3rem;
+  display: block;
+}
+
+/* ── DIVIDER ── */
+.divider {
+  height: 1px;
+  background: var(--border);
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+/* ── CONTAINER ── */
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 3rem;
+}
+
+/* ── SECTION STRUCTURE ── */
+.section { padding: 7rem 0; }
+
+.section-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.section-label::before {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.section-title {
+  font-size: clamp(2rem, 3.5vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+}
+
+.section-lead {
+  font-size: 1.05rem;
+  color: var(--muted);
+  max-width: 580px;
+  line-height: 1.8;
+}
+
+/* ── WHAT IS AD ── */
+.what-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  margin-top: 4rem;
+  align-items: start;
+}
+
+.diagram-panel {
+  background: var(--white);
+  border: 1px solid var(--border);
+  padding: 2.5rem;
+}
+
+.diagram-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
+
+/* SVG Tree */
+.ad-tree-svg { width: 100%; }
+
+.point-list { display: flex; flex-direction: column; gap: 1.5rem; }
+
+.point-item {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 1.25rem;
+  align-items: start;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  background: var(--white);
+  transition: border-color 0.2s;
+}
+
+.point-item:hover { border-color: var(--accent); }
+
+.point-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--accent-lt);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.point-icon svg { width: 22px; height: 22px; stroke: var(--accent); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+.point-item h4 {
+  font-family: 'Jost', sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.3rem;
+  text-transform: uppercase;
+}
+
+.point-item p { font-size: 13px; color: var(--muted); }
+
+/* ── LEVELS ── */
+.levels-section { background: var(--surface); }
+
+.level-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0;
+  overflow-x: auto;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  padding: 1rem 2rem;
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.18s, border-color 0.18s;
+}
+
+.tab-btn.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.tab-btn:hover:not(.active) { color: var(--text); }
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+.level-body {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-top: none;
+  background: var(--white);
+}
+
+.level-sidebar {
+  padding: 3rem 2.5rem;
+  border-right: 1px solid var(--border);
+}
+
+.level-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 7rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--surface);
+  margin-bottom: 1.5rem;
+}
+
+.level-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.level-desc { font-size: 13px; color: var(--muted); line-height: 1.75; }
+
+.level-content { padding: 3rem; }
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+}
+
+.skill-card {
+  background: var(--white);
+  padding: 1.75rem;
+  transition: background 0.18s;
+}
+
+.skill-card:hover { background: var(--accent-lt); }
+
+.skill-icon {
+  width: 40px; height: 40px;
+  margin-bottom: 1rem;
+  display: grid;
+  place-items: center;
+}
+
+.skill-icon svg { width: 24px; height: 24px; stroke: var(--accent); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+.skill-card h4 {
+  font-family: 'Jost', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.skill-card p { font-size: 12.5px; color: var(--muted); line-height: 1.65; }
+
+/* CODE */
+.code-wrap {
+  border: 1px solid var(--border);
+  border-top: none;
+  overflow: hidden;
+}
+
+.code-top {
+  background: var(--text);
+  padding: 0.6rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.code-top span {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+}
+
+.code-dots { display: flex; gap: 5px; }
+.code-dot { width: 9px; height: 9px; border-radius: 50%; }
+.cd1 { background: #FF5F57; }
+.cd2 { background: #FEBC2E; }
+.cd3 { background: #28C840; }
+
+.code-body {
+  background: #0E1015;
+  padding: 1.75rem 1.5rem;
+  overflow-x: auto;
+  font-family: 'Jost', monospace;
+  font-size: 12.5px;
+  line-height: 1.9;
+  color: #C9CBD0;
+}
+
+.code-body pre { white-space: pre; }
+.ck { color: #7B8ECC; }
+.cv { color: #7EC8A4; }
+.cf { color: #5BBFCF; }
+.cp { color: #D4A96A; }
+.cc { color: #4A5060; }
+
+/* ── SECURITY ── */
+.threat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  margin-top: 4rem;
+}
+
+.threat-card {
+  background: var(--white);
+  padding: 2rem;
+}
+
+.threat-sev {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.threat-sev::before {
+  content: '';
+  display: block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.sev-critical .threat-sev { color: #C0392B; }
+.sev-critical .threat-sev::before { background: #C0392B; }
+.sev-high .threat-sev { color: #B7751F; }
+.sev-high .threat-sev::before { background: #B7751F; }
+.sev-defence .threat-sev { color: #1E6B3C; }
+.sev-defence .threat-sev::before { background: #1E6B3C; }
+.sev-medium .threat-sev { color: #5A3FA0; }
+.sev-medium .threat-sev::before { background: #5A3FA0; }
+
+.threat-card h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+
+.threat-card p { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+/* ── PULL QUOTE ── */
+.pull-quote-section {
+  background: var(--accent);
+  padding: 7rem 3rem;
+  text-align: center;
+}
+
+.pull-quote-section blockquote {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  font-weight: 600;
+  color: var(--white);
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+.pull-quote-section cite {
+  display: block;
+  margin-top: 2rem;
+  font-family: 'Jost', sans-serif;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+}
+
+/* ── WHY IT MATTERS ── */
+.roles-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1px;
+  background: var(--border);
+  margin-top: 4rem;
+}
+
+.role-card {
+  background: var(--white);
+  padding: 2.5rem 1.75rem;
+  transition: background 0.18s;
+}
+
+.role-card:hover { background: var(--accent-lt); }
+
+.role-icon {
+  width: 44px; height: 44px;
+  margin-bottom: 1.25rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+}
+
+.role-icon svg { width: 22px; height: 22px; stroke: var(--accent); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+.role-card h4 {
+  font-family: 'Jost', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.6rem;
+}
+
+.role-card p { font-size: 12.5px; color: var(--muted); line-height: 1.65; }
+
+/* ── ZIGZAG LEARNING PATH ── */
+.path-section { background: var(--surface); padding: 7rem 0; }
+
+.path-intro { padding: 0 3rem; margin-bottom: 6rem; }
+
+.zigzag { position: relative; }
+
+.zigzag-spine {
+  position: absolute;
+  left: 50%;
+  top: 0; bottom: 0;
+  width: 1px;
+  background: var(--border);
+  transform: translateX(-50%);
+}
+
+.zz-step {
+  display: grid;
+  grid-template-columns: 1fr 80px 1fr;
+  align-items: center;
+  min-height: 340px;
+  position: relative;
+}
+
+.zz-step:not(:last-child) {
+  border-bottom: 1px solid var(--border);
+}
+
+/* Connector column */
+.zz-spine-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.zz-node {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 2px solid var(--accent);
+}
+
+/* Content side */
+.zz-content {
+  padding: 4rem 5rem;
+}
+
+/* Number side */
+.zz-num-side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Left layout: num on left, content on right */
+.zz-left .zz-num-side { justify-content: flex-end; padding-right: 4rem; background: var(--white); height: 100%; }
+.zz-left .zz-content  { padding-left: 5rem; }
+
+/* Right layout: content on left, num on right */
+.zz-right .zz-num-side { justify-content: flex-start; padding-left: 4rem; background: var(--white); height: 100%; }
+.zz-right .zz-content  { padding-right: 5rem; text-align: right; }
+
+.zz-stage-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 9rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--border);
+  user-select: none;
+}
+
+.zz-step-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+
+.zz-content h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.01em;
+}
+
+.zz-content p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 420px;
+}
+
+.zz-right .zz-content p { margin-left: auto; }
+
+.zz-tags {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 1.25rem;
+}
+
+.zz-right .zz-tags { justify-content: flex-end; }
+
+.zztag {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.25em 0.75em;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  background: var(--bg);
+}
+
+/* Background alternation */
+.zz-left > .zz-content,
+.zz-right > .zz-num-side { background: var(--bg); }
+
+.zz-left > .zz-num-side,
+.zz-right > .zz-content  { background: var(--white); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--text);
+  color: rgba(255,255,255,0.55);
+  padding: 3.5rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--white);
+}
+
+.footer-wordmark {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+}
+
+footer p { font-size: 12px; letter-spacing: 0.05em; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .hero              { grid-template-columns: 1fr; }
+  .hero-right        { border-left: none; border-top: 1px solid var(--border); padding-left: 0; padding-top: 2rem; }
+  .what-grid         { grid-template-columns: 1fr; }
+  .level-body        { grid-template-columns: 1fr; }
+  .level-sidebar     { border-right: none; border-bottom: 1px solid var(--border); }
+  .skills-grid       { grid-template-columns: 1fr 1fr; }
+  .threat-grid       { grid-template-columns: 1fr; }
+  .roles-grid        { grid-template-columns: 1fr 1fr; }
+  .nav-links         { display: none; }
+  .zz-step           { grid-template-columns: 1fr; min-height: auto; }
+  .zigzag-spine      { display: none; }
+  .zz-spine-col      { display: none; }
+  .zz-num-side       { display: none; }
+  .zz-content        { padding: 3rem; text-align: left !important; }
+  .zz-right .zz-tags { justify-content: flex-start; }
+  .zz-right .zz-content p { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <!-- Logo SVG: directory network mark -->
+    <svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="34" height="34" fill="#243758"/>
+      <!-- Root node -->
+      <circle cx="17" cy="9" r="2.5" fill="white"/>
+      <!-- Lines to children -->
+      <line x1="17" y1="11.5" x2="9" y2="22.5" stroke="white" stroke-width="1.2"/>
+      <line x1="17" y1="11.5" x2="17" y2="22.5" stroke="white" stroke-width="1.2"/>
+      <line x1="17" y1="11.5" x2="25" y2="22.5" stroke="white" stroke-width="1.2"/>
+      <!-- Child nodes -->
+      <circle cx="9"  cy="25" r="2" fill="white" opacity="0.8"/>
+      <circle cx="17" cy="25" r="2" fill="white" opacity="0.8"/>
+      <circle cx="25" cy="25" r="2" fill="white" opacity="0.8"/>
+    </svg>
+    <span class="nav-wordmark">Active Directory</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#what">What Is AD</a></li>
+    <li><a href="#levels">Skill Levels</a></li>
+    <li><a href="#security">Security</a></li>
+    <li><a href="#why">Why It Matters</a></li>
+    <li><a href="#path">Learning Path</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header>
+  <div class="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow">IT Professionals Field Guide</p>
+      <h1>Active<br><em>Directory</em></h1>
+      <p class="hero-sub">The complete technical guide for IT professionals. From first principles to security engineering, understand the system that controls every Windows enterprise on the planet.</p>
+    </div>
+    <div class="hero-right">
+      <div class="hero-stat">
+        <span class="hero-stat-num">90%</span>
+        <span class="hero-stat-label">of Fortune 500 companies run Active Directory</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">4</span>
+        <span class="hero-stat-label">Distinct skill levels covered in this guide</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">6</span>
+        <span class="hero-stat-label">Structured stages in the learning path</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="divider"></div>
+
+<!-- WHAT IS AD -->
+<section id="what" class="section">
+  <div class="container">
+    <p class="section-label">Foundation</p>
+    <h2 class="section-title">What is Active Directory?</h2>
+    <p class="section-lead">A database and a set of services that form the central nervous system of every Windows enterprise. It answers two fundamental questions for every user and every machine on the network.</p>
+
+    <div class="what-grid">
+      <div class="diagram-panel">
+        <p class="diagram-label">Object Hierarchy</p>
+        <!-- SVG tree diagram -->
+        <svg class="ad-tree-svg" viewBox="0 0 420 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Forest label -->
+          <text x="20" y="28" font-family="'Jost', sans-serif" font-size="10" font-weight="600" fill="#82786E" letter-spacing="2">FOREST: company.local</text>
+
+          <!-- Domain box -->
+          <rect x="20" y="42" width="380" height="300" fill="#F6F4F0" stroke="#CECABF" stroke-width="1"/>
+          <text x="36" y="62" font-family="'Jost', sans-serif" font-size="9.5" font-weight="600" fill="#243758" letter-spacing="1.5">DOMAIN: corp.company.local</text>
+
+          <!-- Root node line -->
+          <line x1="80" y1="78" x2="80" y2="290" stroke="#CECABF" stroke-width="1"/>
+
+          <!-- OU 1 -->
+          <line x1="80" y1="100" x2="110" y2="100" stroke="#CECABF" stroke-width="1"/>
+          <rect x="110" y="88" width="130" height="24" fill="#E5EAF2" rx="0"/>
+          <text x="120" y="104" font-family="'Jost', sans-serif" font-size="10" font-weight="500" fill="#243758">OU: IT Department</text>
+
+          <!-- OU1 children -->
+          <line x1="120" y1="112" x2="120" y2="160" stroke="#CECABF" stroke-width="1"/>
+          <line x1="120" y1="126" x2="148" y2="126" stroke="#CECABF" stroke-width="1"/>
+          <!-- user icon dot -->
+          <circle cx="140" cy="126" r="3" fill="#243758"/>
+          <text x="152" y="130" font-family="'Jost', sans-serif" font-size="9.5" fill="#1A1916">USER: j.smith</text>
+          <line x1="120" y1="143" x2="148" y2="143" stroke="#CECABF" stroke-width="1"/>
+          <circle cx="140" cy="143" r="3" fill="#243758"/>
+          <text x="152" y="147" font-family="'Jost', sans-serif" font-size="9.5" fill="#1A1916">COMPUTER: WS01</text>
+          <line x1="120" y1="160" x2="148" y2="160" stroke="#CECABF" stroke-width="1"/>
+          <circle cx="140" cy="160" r="3" fill="#243758"/>
+          <text x="152" y="164" font-family="'Jost', sans-serif" font-size="9.5" fill="#1A1916">GROUP: IT Admins</text>
+
+          <!-- OU 2 -->
+          <line x1="80" y1="195" x2="110" y2="195" stroke="#CECABF" stroke-width="1"/>
+          <rect x="110" y="183" width="110" height="24" fill="#E5EAF2" rx="0"/>
+          <text x="120" y="199" font-family="'Jost', sans-serif" font-size="10" font-weight="500" fill="#243758">OU: Finance</text>
+
+          <line x1="120" y1="207" x2="120" y2="234" stroke="#CECABF" stroke-width="1"/>
+          <line x1="120" y1="217" x2="148" y2="217" stroke="#CECABF" stroke-width="1"/>
+          <circle cx="140" cy="217" r="3" fill="#243758"/>
+          <text x="152" y="221" font-family="'Jost', sans-serif" font-size="9.5" fill="#1A1916">USER: a.jones</text>
+          <line x1="120" y1="234" x2="148" y2="234" stroke="#CECABF" stroke-width="1"/>
+          <circle cx="140" cy="234" r="3" fill="#82786E"/>
+          <text x="152" y="238" font-family="'Jost', sans-serif" font-size="9.5" fill="#82786E" font-style="italic">GPO: Finance Policy</text>
+
+          <!-- OU 3 -->
+          <line x1="80" y1="268" x2="110" y2="268" stroke="#CECABF" stroke-width="1"/>
+          <rect x="110" y="256" width="110" height="24" fill="#E5EAF2" rx="0"/>
+          <text x="120" y="272" font-family="'Jost', sans-serif" font-size="10" font-weight="500" fill="#243758">OU: Servers</text>
+
+          <line x1="120" y1="280" x2="120" y2="307" stroke="#CECABF" stroke-width="1"/>
+          <line x1="120" y1="290" x2="148" y2="290" stroke="#CECABF" stroke-width="1"/>
+          <rect cx="140" cy="290" x="136" y="287" width="6" height="5" fill="#243758"/>
+          <text x="152" y="294" font-family="'Jost', sans-serif" font-size="9.5" fill="#1A1916">SERVER: DC01</text>
+          <line x1="120" y1="307" x2="148" y2="307" stroke="#CECABF" stroke-width="1"/>
+          <rect cx="140" cy="307" x="136" y="304" width="6" height="5" fill="#243758"/>
+          <text x="152" y="311" font-family="'Jost', sans-serif" font-size="9.5" fill="#1A1916">SERVER: FILESRV01</text>
+        </svg>
+      </div>
+
+      <div class="point-list">
+        <div class="point-item">
+          <div class="point-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+          </div>
+          <div>
+            <h4>Authentication</h4>
+            <p>AD answers "who are you?" using Kerberos or NTLM. One domain login authenticates the user across every authorised resource in the organisation.</p>
+          </div>
+        </div>
+        <div class="point-item">
+          <div class="point-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V5l-9-4z"/></svg>
+          </div>
+          <div>
+            <h4>Authorization</h4>
+            <p>It answers "what can you access?" — file shares, printers, applications, VPNs — all governed entirely by group membership and Access Control Lists.</p>
+          </div>
+        </div>
+        <div class="point-item">
+          <div class="point-icon">
+            <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+          </div>
+          <div>
+            <h4>Policy Enforcement</h4>
+            <p>Group Policy Objects push configuration to every machine at login. Security settings, software restrictions, and drive mappings applied at scale automatically.</p>
+          </div>
+        </div>
+        <div class="point-item">
+          <div class="point-icon">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35M11 8v3m0 0v3m0-3h3m-3 0H8"/></svg>
+          </div>
+          <div>
+            <h4>Central Inventory</h4>
+            <p>Every user, computer, printer, and service is an LDAP object in a queryable database. Know the state of your entire environment with a single PowerShell command.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- LEVELS -->
+<section id="levels" class="section levels-section">
+  <div class="container">
+    <p class="section-label">Skill Progression</p>
+    <h2 class="section-title">Zero to Expert</h2>
+    <p class="section-lead">Each level of understanding multiplies what you can do. Most IT teams stop at level two. The organisations with the strongest security posture have people at level four.</p>
+
+    <div style="margin-top:3rem;">
+      <div class="level-tabs">
+        <button class="tab-btn active" onclick="switchTab('basic',this)">Level 01 &nbsp; Basic</button>
+        <button class="tab-btn" onclick="switchTab('intermediate',this)">Level 02 &nbsp; Intermediate</button>
+        <button class="tab-btn" onclick="switchTab('advanced',this)">Level 03 &nbsp; Advanced</button>
+        <button class="tab-btn" onclick="switchTab('expert',this)">Level 04 &nbsp; Expert</button>
+      </div>
+
+      <!-- BASIC -->
+      <div class="tab-panel active" id="tab-basic">
+        <div class="level-body">
+          <div class="level-sidebar">
+            <div class="level-num">01</div>
+            <h3 class="level-title">Basic</h3>
+            <p class="level-desc">Understand what AD is and perform daily user management. This is the minimum competency for any IT support role in a Windows environment.</p>
+          </div>
+          <div class="level-content">
+            <div class="skills-grid">
+              <div class="skill-card">
+                <div class="skill-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+                <h4>User Management</h4>
+                <p>Create, disable, unlock, and delete accounts. Reset passwords, set expiry dates, and manage account properties through ADUC.</p>
+              </div>
+              <div class="skill-card">
+                <div class="skill-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3.3 2.7-6 6-6"/><circle cx="17" cy="8" r="3"/><path d="M21 19c0-3.3-2.7-6-6-6"/><path d="M9 19c0-3 3.6-5 8-5"/></svg></div>
+                <h4>Group Management</h4>
+                <p>Organise users into Security Groups and Distribution Groups. Control resource access through group membership, not individual permissions.</p>
+              </div>
+              <div class="skill-card">
+                <div class="skill-icon"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg></div>
+                <h4>Organisational Units</h4>
+                <p>Structure the directory into logical containers by department or location. OUs are the folders that make AD manageable at any scale.</p>
+              </div>
+              <div class="skill-card">
+                <div class="skill-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+                <h4>Group Policy Objects</h4>
+                <p>Apply settings across users and computers automatically at login: mapped drives, screensaver lockouts, wallpapers, and software restrictions.</p>
+              </div>
+              <div class="skill-card">
+                <div class="skill-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+                <h4>Domain Join</h4>
+                <p>Join workstations and servers to the domain so they fall under central authentication, policy enforcement, and inventory tracking.</p>
+              </div>
+              <div class="skill-card">
+                <div class="skill-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div>
+                <h4>ADUC Navigation</h4>
+                <p>Use Active Directory Users and Computers to browse objects, run saved searches, and perform common tasks through the graphical interface.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERMEDIATE -->
+      <div class="tab-panel" id="tab-intermediate">
+        <div class="level-body">
+          <div class="level-sidebar">
+            <div class="level-num">02</div>
+            <h3 class="level-title">Intermediate</h3>
+            <p class="level-desc">You start automating, querying, and designing. This is where AD shifts from a tool you use to one you genuinely control.</p>
+          </div>
+          <div class="level-content">
+            <div class="skills-grid">
+              <div class="skill-card">
+                <div class="skill-icon"><svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></div>
+                <h4>PowerShell Automation</h4>
+                <p>Use the ActiveDirectory module to bulk-create users, audit stale accounts, and generate compliance reports in seconds instead of hours.</p>
+              </div>
+              <div class="skill-card">
+                <div class="skill-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M1 12h4M19 12h4M4.2 19.8l2.8-2.8M17 7l2.8-2.8"/></svg></div>
+                <h4>Delegation of Control</h4>
+                <p>Grant the helpdesk password-reset rights for one OU only. Precise, least-privilege delegation with no over-exposure of permissions.</p>
+              </div>
+              <div class="skill-card">
+                <div class="skill-icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg></div>
+                <h4>LDAP Queries</h4>
+                <p>Query the AD database directly. Find every inactive account, every machine not seen in 90 days, every empty group — on demand.</p>
+              </div>
+              <div class="skill-card">
+                <div class="skill-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></div>
+                <h4>Advanced GPO Design</h4>
+                <p>Build policies for AppLocker, firewall rules, mapped drives by OU, login scripts, and browser configuration at enterprise scale.</p>
+              </div>
+              <div class="skill-card">
+                <div class="skill-icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+                <h4>Fine-Grained Passwords</h4>
+                <p>Apply different password complexity rules to different groups. Admins get longer passphrases. Service accounts get separate policies entirely.</p>
+              </div>
+              <div class="skill-card">
+                <div class="skill-icon"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg></div>
+                <h4>AD Hygiene</h4>
+                <p>Identify and remediate stale objects, unused groups, orphaned accounts, and misconfigured permissions before they become security risks.</p>
+              </div>
+            </div>
+            <div class="code-wrap">
+              <div class="code-top">
+                <div class="code-dots"><div class="code-dot cd1"></div><div class="code-dot cd2"></div><div class="code-dot cd3"></div></div>
+                <span>PowerShell  /  ActiveDirectory Module</span>
+              </div>
+              <div class="code-body">
+<pre><span class="cc"># Find all users with passwords set to never expire</span>
+<span class="cf">Get-ADUser</span> <span class="cp">-Filter</span> {PasswordNeverExpires <span class="ck">-eq</span> <span class="cv">$true</span>} <span class="cp">-Properties</span> PasswordNeverExpires |
+  <span class="cf">Select-Object</span> Name, SamAccountName, PasswordNeverExpires
+
+<span class="cc"># Locate computers inactive for 90 or more days</span>
+<span class="cv">$cutoff</span> = (<span class="cf">Get-Date</span>).AddDays(-90)
+<span class="cf">Get-ADComputer</span> <span class="cp">-Filter</span> {LastLogonDate <span class="ck">-lt</span> <span class="cv">$cutoff</span>} <span class="cp">-Properties</span> LastLogonDate |
+  <span class="cf">Select-Object</span> Name, LastLogonDate |
+  <span class="cf">Export-Csv</span> <span class="cv">"stale_computers.csv"</span> <span class="cp">-NoTypeInformation</span>
+
+<span class="cc"># Bulk disable a list of departing employee accounts</span>
+<span class="cf">Import-Csv</span> <span class="cv">"offboarding.csv"</span> | <span class="ck">ForEach-Object</span> {
+  <span class="cf">Disable-ADAccount</span> <span class="cp">-Identity</span> <span class="cv">$_</span>.SamAccountName
+  <span class="cf">Write-Host</span> <span class="cv">"Disabled: $($_.SamAccountName)"</span>
+}</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADVANCED -->
+      <div class="tab-panel" id="tab-advanced">
+        <div class="level-body">
+          <div class="level-sidebar">
+            <div class="level-num">03</div>
+            <h3 class="level-title">Advanced</h3>
+            <p class="level-desc">You design and architect environments. You think in topologies, trust models, and replication. This is where engineering begins.</p>
+          </div>
+          <div class="level-content">
+            <div class="skills-grid">
+              <div class="skill-card">
+                <div class="skill-icon"><svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><polyline points="23 20 23 14 17 14"/><path d="M20.5 7A9 9 0 006.2 5.2L1 10M23 14l-5.2 4.8A9 9 0 013.5 17"/></svg></div>
+                <h4>Replication and Sites</h4>
+                <p>Configure site links to control when AD replicates across WAN connections. Manage the KCC and replication topology across global offices.</p>
+              </div>
+              <div class="skill-card">
+                <div class="skill-icon"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg></div>
+                <h4>AD Trusts</h4>
+                <p>Link separate domains or forests. Control direction and transitivity. Enable cross-forest resource access without merging environments or exposing too much.</p>
+              </div>
+              <div class="skill-card">
+                <div class="skill-icon"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg></div>
+                <h4>Kerberos Deep Dive</h4>
+                <p>Understand TGTs, service tickets, SPNs, and constrained delegation. Configure web tiers to impersonate users to backend systems without storing credentials.</p>
+              </div>
+              <div class="skill-card">
+                <div class="skill-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+                <h4>Tiered Admin Model</h4>
+                <p>Tier 0 accounts touch only Domain Controllers. Tier 1 touches only servers. Tier 2 touches only workstations. No cross-tier login, ever, under any circumstance.</p>
+              </div>
+              <div class="skill-card">
+                <div class="skill-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.1 4.9A9.9 9.9 0 004.9 19.1M4.9 4.9a9.9 9.9 0 0014.2 14.2"/></svg></div>
+                <h4>FSMO Roles</h4>
+                <p>Understand the five Flexible Single Master Operations roles. Know when to seize versus transfer them and how failure of each one impacts your domain.</p>
+              </div>
+              <div class="skill-card">
+                <div class="skill-icon"><svg viewBox="0 0 24 24"><path d="M18 10h-1.3A6 6 0 106 17h12a4 4 0 000-8z"/></svg></div>
+                <h4>Hybrid via Entra ID</h4>
+                <p>Connect on-prem AD to Azure Entra ID with Azure AD Connect. Manage sync rules, password hash sync, and pass-through authentication at scale.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXPERT -->
+      <div class="tab-panel" id="tab-expert">
+        <div class="level-body">
+          <div class="level-sidebar">
+            <div class="level-num">04</div>
+            <h3 class="level-title">Expert</h3>
+            <p class="level-desc">You see AD the way attackers do. You harden, hunt, and architect environments that are genuinely difficult to compromise. Most organisations never reach this.</p>
+          </div>
+          <div class="level-content">
+            <div class="skills-grid">
+              <div class="skill-card">
+                <div class="skill-icon"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="12" cy="19" r="2"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="12" y1="7" x2="12" y2="17"/></svg></div>
+                <h4>BloodHound Attack Paths</h4>
+                <p>Map AD relationships as a graph. Find the permission chain turning a low privilege user into a Domain Admin. Then cut every link in that chain before attackers find it.</p>
+              </div>
+              <div class="skill-card">
+                <div class="skill-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V5l-9-4z"/><line x1="9" y1="12" x2="15" y2="12"/></svg></div>
+                <h4>Golden Ticket Defence</h4>
+                <p>A stolen krbtgt hash means forged Kerberos tickets for any account permanently. Detect anomalies in your SIEM and understand why rotating krbtgt twice is critical.</p>
+              </div>
+              <div class="skill-card">
+                <div class="skill-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
+                <h4>DCSync Awareness</h4>
+                <p>Any account with Replicating Directory Changes rights can pull every password hash in the domain remotely. Audit and restrict these permissions with extreme care.</p>
+              </div>
+              <div class="skill-card">
+                <div class="skill-icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/><circle cx="12" cy="16" r="1"/></svg></div>
+                <h4>Protected Users Group</h4>
+                <p>Add sensitive accounts here and AD auto-disables NTLM, credential caching, RC4 Kerberos, and unconstrained delegation. Massive hardening from a single membership.</p>
+              </div>
+              <div class="skill-card">
+                <div class="skill-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 7h10M7 11h6"/></svg></div>
+                <h4>Privileged Access Workstations</h4>
+                <p>Hardened machines used only for Tier 0 admin work. Never for email, browsing, or general use. This eliminates the most exploited lateral movement paths attackers rely on.</p>
+              </div>
+              <div class="skill-card">
+                <div class="skill-icon"><svg viewBox="0 0 24 24"><path d="M18 10h-1.3A6 6 0 106 17h12a4 4 0 000-8z"/><path d="M12 11v4M10 13h4"/></svg></div>
+                <h4>Hybrid Attack Surface</h4>
+                <p>Attack paths now cross the on-prem and Azure boundary. Understand AADConnect credential exposure and how to monitor both sides simultaneously.</p>
+              </div>
+            </div>
+            <div class="code-wrap">
+              <div class="code-top">
+                <div class="code-dots"><div class="code-dot cd1"></div><div class="code-dot cd2"></div><div class="code-dot cd3"></div></div>
+                <span>PowerShell  /  Security Audit</span>
+              </div>
+              <div class="code-body">
+<pre><span class="cc"># Find accounts with DCSync rights — extremely sensitive</span>
+<span class="cv">$domainDN</span> = (<span class="cf">Get-ADDomain</span>).DistinguishedName
+<span class="cv">$acl</span>      = <span class="cf">Get-Acl</span> <span class="cv">"AD:\$domainDN"</span>
+<span class="cv">$acl</span>.Access | <span class="ck">Where-Object</span> {
+  <span class="cv">$_</span>.ObjectType <span class="ck">-eq</span> <span class="cv">"1131f6aa-9c07-11d1-f79f-00c04fc2dcd2"</span>
+} | <span class="cf">Select-Object</span> IdentityReference, ActiveDirectoryRights
+
+<span class="cc"># Audit Kerberoastable accounts with service principal names</span>
+<span class="cf">Get-ADUser</span> <span class="cp">-Filter</span> {ServicePrincipalName <span class="ck">-ne</span> <span class="cv">$null</span>} <span class="cp">-Properties</span> ServicePrincipalName |
+  <span class="cf">Select-Object</span> Name, SamAccountName, ServicePrincipalName
+
+<span class="cc"># Find Domain Admins not enrolled in Protected Users</span>
+<span class="cv">$admins</span>    = <span class="cf">Get-ADGroupMember</span> <span class="cv">"Domain Admins"</span> <span class="cp">-Recursive</span>
+<span class="cv">$protected</span> = <span class="cf">Get-ADGroupMember</span> <span class="cv">"Protected Users"</span> <span class="cp">-Recursive</span>
+<span class="cv">$admins</span> | <span class="ck">Where-Object</span> {
+  <span class="cv">$_</span>.SamAccountName <span class="ck">-notin</span> <span class="cv">$protected</span>.SamAccountName
+} | <span class="cf">Select-Object</span> Name, SamAccountName</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECURITY -->
+<section id="security" class="section">
+  <div class="container">
+    <p class="section-label">Security Intelligence</p>
+    <h2 class="section-title">Attack Vectors and Defences</h2>
+    <p class="section-lead">Every IT professional should understand the six most dangerous AD attack patterns — not to execute them, but to permanently close the doors before someone else does.</p>
+    <div class="threat-grid">
+      <div class="threat-card sev-critical">
+        <div class="threat-sev">Critical</div>
+        <h4>Golden Ticket</h4>
+        <p>A stolen krbtgt account hash lets an attacker forge Kerberos tickets for any user permanently. Undetectable without proper SIEM alerting. The fix requires rotating krbtgt twice.</p>
+      </div>
+      <div class="threat-card sev-critical">
+        <div class="threat-sev">Critical</div>
+        <h4>DCSync</h4>
+        <p>An account with Replicating Directory Changes rights can remotely impersonate a Domain Controller and extract every password hash in the domain silently.</p>
+      </div>
+      <div class="threat-card sev-high">
+        <div class="threat-sev">High</div>
+        <h4>Kerberoasting</h4>
+        <p>Any authenticated user can request service tickets encrypted with a service account password and crack them offline. Weak passwords fall in minutes.</p>
+      </div>
+      <div class="threat-card sev-high">
+        <div class="threat-sev">High</div>
+        <h4>Pass the Hash</h4>
+        <p>NTLM hashes stolen from memory allow lateral movement between machines without ever knowing the plaintext password. Credential Guard is the primary control.</p>
+      </div>
+      <div class="threat-card sev-medium">
+        <div class="threat-sev">Medium</div>
+        <h4>ACL Abuse</h4>
+        <p>Misconfigured Access Control Lists on AD objects allow low-privilege accounts to modify high-privilege ones. BloodHound maps these chains visually — use it as a defender first.</p>
+      </div>
+      <div class="threat-card sev-defence">
+        <div class="threat-sev">Defence</div>
+        <h4>Layered Hardening</h4>
+        <p>Protected Users Group, Tiered Admin Model, PAWs, LAPS, Credential Guard, and regular BloodHound audits stack together to eliminate the most commonly exploited attack paths.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PULL QUOTE -->
+<div class="pull-quote-section">
+  <blockquote>
+    "Active Directory is not just an IT tool. It is the trust model of your entire organisation. Whoever understands it deeply holds the keys to everything."
+    <cite>Every senior engineer who has cleaned up after a domain compromise</cite>
+  </blockquote>
+</div>
+
+<!-- WHY IT MATTERS -->
+<section id="why" class="section">
+  <div class="container">
+    <p class="section-label">Value Proposition</p>
+    <h2 class="section-title">Why Every IT Role Needs This</h2>
+    <p class="section-lead">AD knowledge surfaces in every discipline. Its absence shows immediately — in troubleshooting time, in security gaps, and in the limits of what you can automate.</p>
+    <div class="roles-grid">
+      <div class="role-card">
+        <div class="role-icon">
+          <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+        </div>
+        <h4>IT Support</h4>
+        <p>90% of user issues trace to AD. Account lockouts, permission denials, GPO failures — you cannot fix what you do not understand at the root.</p>
+      </div>
+      <div class="role-card">
+        <div class="role-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <h4>Sysadmin</h4>
+        <p>AD is the foundation. Patching, deploying software, managing servers, enforcing compliance — it all flows through Active Directory.</p>
+      </div>
+      <div class="role-card">
+        <div class="role-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+        </div>
+        <h4>Network Engineer</h4>
+        <p>DNS, Kerberos, replication traffic, site links — AD knowledge makes you significantly better at diagnosing complex network issues at their actual source.</p>
+      </div>
+      <div class="role-card">
+        <div class="role-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V5l-9-4z"/></svg>
+        </div>
+        <h4>Security Analyst</h4>
+        <p>AD is the primary target in every Windows breach. You cannot defend what you do not understand and you cannot hunt threats you have never modelled.</p>
+      </div>
+      <div class="role-card">
+        <div class="role-icon">
+          <svg viewBox="0 0 24 24"><path d="M18 10h-1.3A6 6 0 106 17h12a4 4 0 000-8z"/></svg>
+        </div>
+        <h4>Cloud Engineer</h4>
+        <p>Hybrid is the norm. Azure Entra ID, SSO, conditional access, and AD Connect all extend on-prem AD to the cloud with the same trust model but a far bigger attack surface.</p>
+      </div>
+      <div class="role-card">
+        <div class="role-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+        </div>
+        <h4>IT Manager</h4>
+        <p>Delegation, compliance, access reviews, audit trails — all live in AD. You cannot govern an environment you cannot describe. AD literacy is leadership literacy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ZIGZAG LEARNING PATH -->
+<section id="path" class="path-section">
+  <div class="path-intro">
+    <p class="section-label">Roadmap</p>
+    <h2 class="section-title">Your Learning Path</h2>
+    <p class="section-lead">Six structured stages from first principles to security engineering. Follow this progression and go from uncertain to genuinely dangerous in months, not years.</p>
+  </div>
+
+  <div class="zigzag">
+    <div class="zigzag-spine"></div>
+
+    <!-- Stage 01 : LEFT number, RIGHT content -->
+    <div class="zz-step zz-left">
+      <div class="zz-num-side">
+        <span class="zz-stage-num">01</span>
+      </div>
+      <div class="zz-spine-col">
+        <div class="zz-node"></div>
+      </div>
+      <div class="zz-content">
+        <p class="zz-step-label">Stage 01</p>
+        <h3>Learn the Core Concepts</h3>
+        <p>Understand domains, forests, OUs, objects, and what a Domain Controller actually does. Build a lab in VirtualBox or Hyper-V with one DC and two workstations. Cost: zero. Time to first working lab: one afternoon.</p>
+        <div class="zz-tags">
+          <span class="zztag">Lab Setup</span>
+          <span class="zztag">Core Concepts</span>
+          <span class="zztag">DNS</span>
+          <span class="zztag">Kerberos Basics</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stage 02 : LEFT content, RIGHT number -->
+    <div class="zz-step zz-right">
+      <div class="zz-content">
+        <p class="zz-step-label">Stage 02</p>
+        <h3>Get Hands On with GUI Tools</h3>
+        <p>Use ADUC, Group Policy Management Console, and DNS Manager daily. Create users, build OUs, apply your first GPOs, and join machines. Get comfortable navigating the full hierarchy before reaching for the command line.</p>
+        <div class="zz-tags">
+          <span class="zztag">ADUC</span>
+          <span class="zztag">GPMC</span>
+          <span class="zztag">RSAT</span>
+          <span class="zztag">Domain Join</span>
+        </div>
+      </div>
+      <div class="zz-spine-col">
+        <div class="zz-node"></div>
+      </div>
+      <div class="zz-num-side">
+        <span class="zz-stage-num">02</span>
+      </div>
+    </div>
+
+    <!-- Stage 03 : LEFT number, RIGHT content -->
+    <div class="zz-step zz-left">
+      <div class="zz-num-side">
+        <span class="zz-stage-num">03</span>
+      </div>
+      <div class="zz-spine-col">
+        <div class="zz-node"></div>
+      </div>
+      <div class="zz-content">
+        <p class="zz-step-label">Stage 03</p>
+        <h3>Master PowerShell Automation</h3>
+        <p>Stop using the GUI for anything repeatable. Learn the ActiveDirectory module, write scripts for bulk operations, build LDAP queries, and automate your reporting. This is where your time begins to multiply exponentially.</p>
+        <div class="zz-tags">
+          <span class="zztag">AD Module</span>
+          <span class="zztag">LDAP Filters</span>
+          <span class="zztag">Bulk Operations</span>
+          <span class="zztag">Reporting</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stage 04 : LEFT content, RIGHT number -->
+    <div class="zz-step zz-right">
+      <div class="zz-content">
+        <p class="zz-step-label">Stage 04</p>
+        <h3>Understand Kerberos and Authentication</h3>
+        <p>Dig into how authentication works at the protocol level. Tickets, SPNs, delegation types, NTLM fallback. Set up constrained delegation in your lab. This knowledge is what truly separates you from the rest of the field.</p>
+        <div class="zz-tags">
+          <span class="zztag">Kerberos</span>
+          <span class="zztag">SPNs</span>
+          <span class="zztag">Delegation</span>
+          <span class="zztag">NTLM</span>
+        </div>
+      </div>
+      <div class="zz-spine-col">
+        <div class="zz-node"></div>
+      </div>
+      <div class="zz-num-side">
+        <span class="zz-stage-num">04</span>
+      </div>
+    </div>
+
+    <!-- Stage 05 : LEFT number, RIGHT content -->
+    <div class="zz-step zz-left">
+      <div class="zz-num-side">
+        <span class="zz-stage-num">05</span>
+      </div>
+      <div class="zz-spine-col">
+        <div class="zz-node"></div>
+      </div>
+      <div class="zz-content">
+        <p class="zz-step-label">Stage 05</p>
+        <h3>Study the Attack Surface</h3>
+        <p>Run BloodHound against your lab. Research Kerberoasting, DCSync, and ACL abuse in depth. Understand what credential extraction tools retrieve and why. You will never look at AD permissions the same way again. This is the point.</p>
+        <div class="zz-tags">
+          <span class="zztag">BloodHound</span>
+          <span class="zztag">Kerberoasting</span>
+          <span class="zztag">DCSync</span>
+          <span class="zztag">ACL Abuse</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stage 06 : LEFT content, RIGHT number -->
+    <div class="zz-step zz-right">
+      <div class="zz-content">
+        <p class="zz-step-label">Stage 06</p>
+        <h3>Design Secure Environments</h3>
+        <p>Implement tiered administration, deploy PAWs, enable Protected Users, roll out LAPS, configure Credential Guard, and cut NTLM authentication where it is not required. Now you are building environments attackers genuinely struggle against.</p>
+        <div class="zz-tags">
+          <span class="zztag">Tiering</span>
+          <span class="zztag">LAPS</span>
+          <span class="zztag">PAWs</span>
+          <span class="zztag">Credential Guard</span>
+          <span class="zztag">Hardening</span>
+        </div>
+      </div>
+      <div class="zz-spine-col">
+        <div class="zz-node"></div>
+      </div>
+      <div class="zz-num-side">
+        <span class="zz-stage-num">06</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <svg width="28" height="28" viewBox="0 0 34 34" fill="none">
+      <rect width="34" height="34" fill="white" opacity="0.1"/>
+      <circle cx="17" cy="9" r="2.5" fill="white"/>
+      <line x1="17" y1="11.5" x2="9" y2="22.5" stroke="white" stroke-width="1.2" opacity="0.6"/>
+      <line x1="17" y1="11.5" x2="17" y2="22.5" stroke="white" stroke-width="1.2" opacity="0.6"/>
+      <line x1="17" y1="11.5" x2="25" y2="22.5" stroke="white" stroke-width="1.2" opacity="0.6"/>
+      <circle cx="9"  cy="25" r="2" fill="white" opacity="0.6"/>
+      <circle cx="17" cy="25" r="2" fill="white" opacity="0.6"/>
+      <circle cx="25" cy="25" r="2" fill="white" opacity="0.6"/>
+    </svg>
+    <span class="footer-wordmark">Active Directory</span>
+  </div>
+  <p>A field guide for IT professionals &nbsp;/&nbsp; From zero to expert</p>
+</footer>
+
+<script>
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
